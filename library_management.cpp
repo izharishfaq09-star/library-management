@@ -112,9 +112,6 @@ struct Reservation {
     int bookId, studentId;
 };
 
-// ============================================================
-// Singly linked lists for primary record storage
-// ============================================================
 template<class T>
 struct ListNode {
     T value;
@@ -467,9 +464,7 @@ public:
         int n = 1; for (Node* p = topNode; p; p = p->next) cout << n++ << ". " << p->value << '\n';
     }
 };
-// ============================================================
-// Manual Merge Sort helpers: books, students, transactions
-// ============================================================
+
 int compareBooks(const Book* a, const Book* b, int mode) {
     string x, y;
     if (mode == 1) { x = lowerText(a->author); y = lowerText(b->author); }
@@ -554,7 +549,6 @@ void sortAndShowTransactions(TransactionList& transactions) {
     delete[] a; delete[] tmp;
 }
 
-// Manual insertion sort followed by binary search on book IDs.
 void binarySearchBook(BookList& books, int id) {
     int n = books.size(); if (!n) { cout << "No books found.\n"; return; }
     Book** a = new Book*[n]; int i = 0;
@@ -573,9 +567,6 @@ void binarySearchBook(BookList& books, int id) {
     cout << "Book not found.\n"; delete[] a;
 }
 
-// ============================================================
-// Library controller, file persistence, and menu
-// ============================================================
 class Library {
     BookList books;
     StudentList students;
